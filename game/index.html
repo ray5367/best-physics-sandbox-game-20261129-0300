@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKYBRIDGE — Cantilever Challenge</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #14102a; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: #ffe9c4;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  /* The stage is exactly 1280x720: the top bar and toolbar overlay the
+     canvas (translucent), so a 1280x720 screenshot shows the whole game
+     including its toolbar. */
+  #stage { position: relative; width: 1280px; max-width: 100vw; height: 720px; flex: none; }
+  #topbar {
+    position: absolute; top: 0; left: 0; width: 1280px; max-width: 100vw; height: 46px;
+    display: flex; align-items: center; gap: 18px;
+    background: rgba(12, 10, 28, 0.82);
+    border-bottom: 2px solid #ffb347;
+    padding: 0 14px; font-size: 15px; z-index: 2;
+  }
+  #topbar .logo { font-weight: 800; color: #ffb347; letter-spacing: 1px; }
+  #topbar .spacer { flex: 1; }
+  #topbar button {
+    background: #2e264e; color: #ffe9c4; border: 1px solid #6d5f96;
+    border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 14px;
+  }
+  #topbar button:hover { background: #3d3468; }
+  canvas {
+    display: block; width: 1280px; max-width: 100vw; height: auto;
+    cursor: crosshair; background: #1b1740;
+  }
+  #flash {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(255, 83, 70, 0.92); color: #fff; font-weight: 700;
+    padding: 8px 16px; border-radius: 8px; opacity: 0;
+    transition: opacity 0.3s; pointer-events: none; font-size: 15px;
+    white-space: nowrap;
+  }
+  #toolbar {
+    position: absolute; bottom: 0; left: 0;
+    width: 1280px; max-width: 100vw; min-height: 64px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: rgba(12, 10, 28, 0.82);
+    border-top: 2px solid #ffb347;
+    padding: 8px 14px; z-index: 2;
+  }
+  #toolbar .tool {
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 92px; padding: 6px 8px;
+    background: #2e264e; color: #ffe9c4;
+    border: 2px solid #6d5f96; border-radius: 10px; cursor: pointer;
+  }
+  #toolbar .tool:hover { background: #3d3468; }
+  #toolbar .tool.active { border-color: #ffb347; background: #4a2b5e; }
+  #toolbar .tool .name { font-weight: 700; font-size: 14px; }
+  #toolbar .tool .meta { font-size: 12px; color: #b9a8d8; }
+  #toolbar .sep { width: 2px; align-self: stretch; background: #3d3468; }
+  #btn-test {
+    margin-left: auto; padding: 10px 22px; font-size: 17px; font-weight: 800;
+    background: #ffb347; color: #241a38; border: none; border-radius: 10px;
+    cursor: pointer;
+  }
+  #btn-test:hover:not(:disabled) { background: #ffc46b; }
+  #btn-test:disabled { opacity: 0.45; cursor: default; }
+  #help {
+    width: 1280px; max-width: 100vw; padding: 6px 14px 10px;
+    font-size: 13px; color: #b9a8d8; flex: none;
+  }
+  #help b { color: #ffe9c4; }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="flash"></div>
+    <div id="topbar">
+      <span class="logo">SKYBRIDGE</span>
+      <span id="hud-level">L1 — First Span</span>
+      <span id="hud-cost">Cost $0 / $170</span>
+      <span id="hud-integrity">Integrity 100%</span>
+      <span id="hud-stars">☆☆☆</span>
+      <span class="spacer"></span>
+      <button id="btn-mute" type="button">🔊 Sound on</button>
+      <button id="btn-menu" type="button">☰ Levels</button>
+    </div>
+    <div id="toolbar">
+      <button class="tool active" type="button" data-tool="wood"><span class="name">🪵 Wood</span><span class="meta">$4 · key 1</span></button>
+      <button class="tool" type="button" data-tool="steel"><span class="name">🔩 Steel</span><span class="meta">$9 · key 2</span></button>
+      <button class="tool" type="button" data-tool="cable"><span class="name">🔗 Cable</span><span class="meta">$3 · key 3</span></button>
+      <button class="tool" type="button" data-tool="deck"><span class="name">🛣️ Deck</span><span class="meta">$6 · key 4</span></button>
+      <button class="tool" type="button" data-tool="erase"><span class="name">🧽 Erase</span><span class="meta">refund · key 5</span></button>
+      <button class="tool" type="button" data-tool="ball"><span class="name">🏗️ Wrecking ball</span><span class="meta">sandbox · key 6</span></button>
+      <button class="tool" type="button" data-tool="bomb"><span class="name">💣 Bomb</span><span class="meta">sandbox · key 7</span></button>
+      <span class="sep"></span>
+      <button id="btn-test" type="button">▶ TEST BRIDGE (Space)</button>
+    </div>
+  </div>
+  <div id="help">
+    <b>How to play:</b> drag from a joint or anchor to build — wood is cheap and weak, steel is strong,
+    cables only pull, deck is what the cart drives on. Beams glow green → red as they strain, then snap.
+    <b>Space</b> tests the bridge, <b>R</b> rebuilds, <b>Esc</b> menu, <b>M</b> mute. Beat all 3 levels, then wreck things in the sandbox.
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
