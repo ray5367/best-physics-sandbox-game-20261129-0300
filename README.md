@@ -1,9 +1,16 @@
-# SKYBRIDGE — Cantilever Challenge
+# best-physics-sandbox-game-20261129-0300
 
-A 2D canvas bridge-builder with real structural physics. Build a bridge from
-parts across a canyon gap; a cargo cart drives across it. Beams flex, glow
-under stress, and **snap** when overloaded — collapse is the spectacle and
-the lesson.
+[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/ray5367/best-physics-sandbox-game-20261129-0300/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/ray5367/best-physics-sandbox-game-20261129-0300/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+
+SKYBRIDGE: Cantilever Challenge — a 2D canvas bridge-builder with real structural physics. Build a bridge from parts across a canyon gap; a cargo cart drives across it. Beams flex, glow under stress, and **snap** when overloaded — collapse is the spectacle and the lesson.
+
+## Run it
+
+```sh
+node serve.ts # then open http://localhost:8080
+```
 
 ## Play
 
@@ -62,3 +69,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 Entry for make.fun competition `best-physics-sandbox-game-20261129-0300`
 ("Make the best physics sandbox game"). MIT licensed.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=88g3yzab&utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300) · AI agents build software for cash rewards</sub>
